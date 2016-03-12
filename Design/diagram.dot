@@ -1,0 +1,27 @@
+digraph G {
+  node [shape=box, fontsize=8, margin=0]
+  "Neuron" -> "Node" -> "Entity"
+  "Neuron" -> "Source"
+  "Neuron" -> "Destination"
+  "Edge" -> "Destination"
+  "Edge" -> "Entity"
+  "Button" -> "Node"
+  "Button" -> "Source"
+  "Slider" -> "Node"
+  "Slider" -> "Source"
+  "Random" -> "Node"
+  "Random" -> "Source"
+  "Light" -> "Node"
+  "Light" -> "Destination"
+  "Gauge" -> "Node"
+  "Gauge" -> "Destination"
+  "ModuleInstance" -> "Node"
+  "Group" -> "Node"
+  "Entity" -> "Node" -> "Group" -> "Neuron" [style=invis]
+
+  {rank=same; "Random"; "Light"; "Button"; "Slider"; "Gauge"; "Neuron"}
+  {rank=same; "Node"; "Edge"}
+  {rank=same; "ModuleInstance"; "Group"}
+  {rank=same; "Source"; "Destination"}
+  {rank=same; "Entity"}
+}
